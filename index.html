@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pipomii: tiny moments, happy progress</title>
+  <meta name="description" content="Pipomii is a simple timer and habit tracker for iPhone. Time your focus, tap your habits, and watch the days fill in. No account, no tracking.">
+  <meta name="theme-color" content="#ebedf0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e0f" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Pipomii: tiny moments, happy progress">
+  <meta property="og:description" content="A simple timer and habit tracker for iPhone.">
+  <meta property="og:image" content="img/app-icon-192.png">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Pipomii home"><img src="img/app-icon-192.png" width="36" height="36" alt="">Pipomii</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <img class="hero-icon" src="img/app-icon-192.png" width="88" height="88" alt="The Pipomii app icon: a white, round mascot on green">
+        <h1 id="hero-title">Tiny moments. Happy progress<span class="dot">.</span></h1>
+        <p class="lede">A timer and habit tracker for iPhone, made to stay out of your way.</p>
+        <div class="hero-cta">
+          <!-- When the app has a store page, swap this for Apple's "Download on the App Store" badge linking to it. -->
+          <span class="pill quiet">Coming soon to the App Store</span>
+        </div>
+
+        <div class="try">
+          <p class="try-label" id="try-label">Try it. Tap a check, or add a glass.</p>
+          <div class="try-card" role="group" aria-labelledby="try-label">
+            <div class="habit" id="h-bed">
+              <button class="check" type="button" aria-pressed="false" aria-label="Make the bed">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              </button>
+              <div class="habit-name"><span>Make the bed</span></div>
+              <div class="habit-meta"><span class="status">One tap</span></div>
+              <div class="week" data-color="lime" aria-hidden="true"></div>
+            </div>
+            <div class="habit" id="h-water">
+              <button class="check" type="button" aria-pressed="false" aria-label="Water: mark all 8 glasses done">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              </button>
+              <div class="habit-name"><span>Water</span></div>
+              <div class="habit-meta"><span class="status" aria-live="polite">3/8 glasses</span><button class="plus" type="button" aria-label="Add a glass of water">+1</button></div>
+              <div class="week" data-color="sky" aria-hidden="true"></div>
+            </div>
+          </div>
+          <p class="try-note">Just a demo. Nothing is saved.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Today -->
+    <section class="feature" id="today" aria-labelledby="today-title">
+      <div class="wrap">
+        <div class="copy reveal">
+          <h2 id="today-title">Open it. See what's left<span class="dot">.</span></h2>
+          <p class="lede">Every activity on one list, with the past week beside it. No setup maze, no dashboard to learn.</p>
+          <ul class="points">
+            <li><strong>Timers.</strong> Open-ended or Pomodoro, started in one tap.</li>
+            <li><strong>Habits.</strong> One tap to check one off.</li>
+            <li><strong>Counts.</strong> Tap toward a daily target, like eight glasses of water.</li>
+            <li><strong>Rest days.</strong> Pause a streak without breaking it.</li>
+          </ul>
+        </div>
+        <div class="visual reveal">
+          <div class="phone">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="img/today-dark.png">
+              <img src="img/today-light.png" width="720" height="1558" loading="lazy" alt="The Today screen: a list of activities, each with a ring or check and a row of seven day tiles for the past and coming week.">
+            </picture>
+            <img class="frame" src="img/iphone-frame.png" width="700" height="1431" alt="" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timer -->
+    <section class="feature flip" id="timer" aria-labelledby="timer-title">
+      <div class="wrap">
+        <div class="copy reveal">
+          <h2 id="timer-title">Start. Focus. Done<span class="dot">.</span></h2>
+          <p class="lede">A big, calm timer for the work you want to protect. Count up, or count down with Pomodoro.</p>
+          <ul class="points">
+            <li><strong>Open time.</strong> Counts up until you finish.</li>
+            <li><strong>Pomodoro.</strong> Pick a length, and Pipomii sets the rounds and breaks.</li>
+            <li><strong>Quick picks.</strong> Sprint, Gentle, Classic or Deep, or set your own.</li>
+            <li><strong>On your Lock Screen.</strong> A running timer stays in view while you work.</li>
+          </ul>
+        </div>
+        <div class="visual reveal">
+          <div class="duo">
+            <div class="phone">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="img/timer-dark.png">
+                <img src="img/timer-light.png" width="720" height="1558" loading="lazy" alt="A running Pomodoro timer: 24 minutes 53 seconds left in round 1 of 4, with a pause button.">
+              </picture>
+              <img class="frame" src="img/iphone-frame.png" width="700" height="1431" alt="" loading="lazy">
+            </div>
+            <div class="phone">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="img/timer-setup-dark.png">
+                <img src="img/timer-setup-light.png" width="720" height="1558" loading="lazy" alt="Setting up a Pomodoro: a length dial set to 25 minutes, break lengths, and Sprint, Gentle, Classic and Deep quick picks.">
+              </picture>
+              <img class="frame" src="img/iphone-frame.png" width="700" height="1431" alt="" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section class="feature" id="progress" aria-labelledby="progress-title">
+      <div class="wrap">
+        <div class="copy reveal">
+          <h2 id="progress-title">Watch the days fill in<span class="dot">.</span></h2>
+          <p class="lede">Progress turns your sessions and check-offs into a picture you'll actually want to look at.</p>
+          <ul class="points">
+            <li><strong>Overview.</strong> Today's goals and a heatmap you can customize.</li>
+            <li><strong>Activities.</strong> Each one on its own, with its own history.</li>
+            <li><strong>History.</strong> Every session, searchable, with your notes.</li>
+            <li><strong>Weekly review.</strong> A look back, once the week is done.</li>
+          </ul>
+        </div>
+        <div class="visual reveal">
+          <div class="phone">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="img/progress-dark.png">
+              <img src="img/progress-light.png" width="720" height="1558" loading="lazy" alt="The Progress screen: an activity map of the last few months, shaded by goals met, above a checklist of the chosen day's goals.">
+            </picture>
+            <img class="frame" src="img/iphone-frame.png" width="700" height="1431" alt="" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Share -->
+    <section class="feature flip" id="share" aria-labelledby="share-title">
+      <div class="wrap">
+        <div class="copy reveal">
+          <h2 id="share-title">A week worth sharing<span class="dot">.</span></h2>
+          <p class="lede">Turn your week, month or year into a picture, ready to send. Only the numbers you choose to show.</p>
+        </div>
+        <div class="visual reveal">
+          <div class="recap">
+            <img src="img/recap-week.png" width="640" height="853" loading="lazy" alt="A share card titled My Week: the mascot holding a trophy on a picnic blanket, above 4 hours 15 minutes tracked last week and a bar for each day.">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Also -->
+    <section class="also" aria-labelledby="also-title">
+      <div class="wrap">
+        <h2 id="also-title" class="reveal">The rest, quietly<span class="dot">.</span></h2>
+        <ul class="grid">
+          <li class="reveal"><h3>Widgets</h3><p>On your Home Screen and Lock Screen, so you can see what's left without opening the app.</p></li>
+          <li class="reveal"><h3>Live Activity</h3><p>A running timer stays on your Lock Screen until you're done.</p></li>
+          <li class="reveal"><h3>Reminders</h3><p>One for each activity. They skip themselves once it's done, or on a rest day.</p></li>
+          <li class="reveal"><h3>Notes</h3><p>Add a line to any session, and find it again later with search.</p></li>
+          <li class="reveal"><h3>Rest days</h3><p>Take a day off and keep your streak.</p></li>
+          <li class="reveal"><h3>Light and dark</h3><p>It follows your iPhone, day or night.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="private" aria-labelledby="private-title">
+      <div class="wrap">
+        <div class="band reveal">
+          <h2 id="private-title">No account. No tracking.</h2>
+          <p>Your data stays on your iPhone and in your own iCloud Drive.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="price" id="pricing" aria-labelledby="price-title">
+      <div class="wrap">
+        <h2 id="price-title" class="reveal">Pay once. The timer stays free<span class="dot">.</span></h2>
+        <div class="plans">
+          <div class="plan reveal">
+            <h3>Free</h3>
+            <p class="sub">All you need to start.</p>
+            <ul>
+              <li>5 active activities</li>
+              <li>Your full history</li>
+              <li>Every widget</li>
+              <li>The timer, Pomodoro included</li>
+            </ul>
+          </div>
+          <div class="plan reveal">
+            <h3>Pro</h3>
+            <p class="sub">One purchase. No subscription.</p>
+            <ul>
+              <li>Unlimited activities</li>
+              <li>More insights</li>
+              <li>More app icon colours</li>
+              <li>Export to a spreadsheet</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <h2 id="closing-title" class="reveal">Tiny moments add up<span class="dot">.</span></h2>
+        <div class="hero-cta">
+          <span class="pill quiet">Coming soon to the App Store</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Pipomii home"><img src="img/app-icon-192.png" width="36" height="36" alt="">Pipomii</a>
+      <nav aria-label="Footer">
+        <a href="privacy/">Privacy</a>
+        <a href="terms/">Terms</a>
+        <a href="support/">Support</a>
+        <a href="mailto:pipomii.support@gmail.com">pipomii.support@gmail.com</a>
+      </nav>
+      <p class="small">Made for iPhone. Tiny moments. Happy progress.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Week strips in the demo: seven tiles, today outlined, yesterday half-filled.
+      var today = new Date().getDay();
+      document.querySelectorAll(".week").forEach(function (week) {
+        var color = week.dataset.color;
+        for (var i = 0; i < 7; i++) {
+          var t = document.createElement("span");
+          t.className = "tile" + (i === today ? " today" : "") + (i === (today + 6) % 7 && today > 0 ? " on-" + color + " soft" : "");
+          week.appendChild(t);
+        }
+        week.todayTile = week.children[today];
+        week.color = color;
+      });
+
+      function setDone(habit, done, label) {
+        habit.classList.toggle("done", done);
+        habit.querySelector(".check").setAttribute("aria-pressed", String(done));
+        var week = habit.querySelector(".week");
+        week.todayTile.classList.toggle("on-" + week.color, done);
+        habit.querySelector(".status").textContent = label;
+      }
+
+      var bed = document.getElementById("h-bed");
+      bed.querySelector(".check").addEventListener("click", function () {
+        var done = !bed.classList.contains("done");
+        setDone(bed, done, done ? "Done" : "One tap");
+      });
+
+      var water = document.getElementById("h-water"), glasses = 3;
+      function renderWater() {
+        var done = glasses >= 8;
+        setDone(water, done, done ? "8/8 glasses · Goal reached" : glasses + "/8 glasses");
+        water.querySelector(".plus").hidden = done;
+      }
+      water.querySelector(".plus").addEventListener("click", function () { glasses = Math.min(8, glasses + 1); renderWater(); });
+      water.querySelector(".check").addEventListener("click", function () {
+        glasses = glasses >= 8 ? 3 : 8; renderWater();
+        if (glasses === 3) water.querySelector(".plus").hidden = false;
+      });
+      renderWater();
+
+      // Gentle rise on scroll. Skipped for reduced motion, and the content is visible without JS.
+      var items = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        items.forEach(function (el) { el.classList.add("in"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -8% 0px" });
+      items.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>

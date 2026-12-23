@@ -1,0 +1,244 @@
+/* Pipomii site. Tokens and rules come from ../DESIGN.md. */
+
+@font-face {
+  font-family: "Nunito";
+  src: url("fonts/nunito-latin.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #ebedf0;
+  --surface: #ffffff;
+  --sunken: #e2e4e9;
+  --line: #dee0e5;
+  --ink: #111111;
+  --ink-2: #66666b;
+  --brand: #067a33;
+  --brand-lip: #045a26;
+  --on-brand: #ffffff;
+  --tile-empty: #dadde2;
+  --tile-lime: #4f8a17;
+  --tile-sky: #1f7dc2;
+  --ring: #9c9ca1;
+
+  --font-display: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px;
+  --r-sm: 12px; --r-md: 20px; --r-lg: 32px; --r-pill: 999px;
+  --section: 72px;
+  --gutter: 16px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e0e0f;
+    --surface: #1a1a1c;
+    --sunken: #080809;
+    --line: #2a2a2d;
+    --ink: #f2f2f3;
+    --ink-2: #a3a3a9;
+    --brand: #4fd67f;
+    --brand-lip: #2e9e58;
+    --on-brand: #0e0e0f;
+    --tile-empty: #232326;
+    --tile-lime: #a6db5c;
+    --tile-sky: #6cc0ff;
+    --ring: #707075;
+  }
+}
+
+@media (min-width: 900px) {
+  :root { --section: 112px; --gutter: 32px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.625 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: 100%; max-width: 1080px; margin-inline: auto; padding-inline: var(--gutter); }
+.skip {
+  position: absolute; left: var(--s4); top: -64px; z-index: 10;
+  background: var(--surface); color: var(--ink); padding: var(--s2) var(--s4);
+  border-radius: var(--r-sm); border: 1px solid var(--line);
+}
+.skip:focus { top: var(--s4); }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+h1 { font-size: clamp(2.5rem, 9.5vw, 4.5rem); line-height: 1.03; }
+h2 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.08; }
+h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.01em; }
+p { margin: 0; }
+h1, h2, .lede, .try-label { text-wrap: balance; }
+.dot { color: var(--brand); }
+.lede { font-size: 1.125rem; line-height: 1.6; color: var(--ink-2); max-width: 46ch; }
+
+/* ---------- Top bar ---------- */
+.top { padding-block: var(--s4); }
+.brand { display: inline-flex; align-items: center; gap: var(--s3); text-decoration: none; font: 800 1.25rem/1 var(--font-display); }
+.brand img { width: 36px; height: 36px; border-radius: 10px; }
+
+/* ---------- Pill + buttons ---------- */
+.pill {
+  display: inline-flex; align-items: center; gap: var(--s2);
+  padding: 14px 24px; border-radius: var(--r-pill);
+  background: var(--ink); color: var(--bg);
+  font: 800 1rem/1.2 var(--font-display);
+}
+.pill.quiet { background: var(--sunken); color: var(--ink); font-weight: 700; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 12px 24px; border-radius: var(--r-pill); border: 0;
+  background: var(--brand); color: var(--on-brand);
+  font: 800 1rem/1.2 var(--font-display); text-decoration: none; cursor: pointer;
+  box-shadow: 0 4px 0 var(--brand-lip);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--brand-lip); }
+.link-quiet { font-weight: 600; }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: var(--s7) var(--section); text-align: center; }
+.hero-icon { width: 88px; height: 88px; border-radius: 22px; margin: 0 auto var(--s5); }
+.hero h1 { max-width: 14ch; margin-inline: auto; }
+.hero .lede { margin: var(--s5) auto 0; }
+.hero-cta { margin-top: var(--s6); display: flex; flex-wrap: wrap; gap: var(--s4); align-items: center; justify-content: center; }
+
+/* Tappable demo: a small copy of the Today list */
+.try { margin: var(--s8) auto 0; max-width: 520px; text-align: left; }
+.try-label { text-align: center; font: 700 0.875rem/1.4 var(--font-display); color: var(--ink-2); margin-bottom: var(--s4); letter-spacing: .01em; }
+.try-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s3) var(--s5); }
+.habit { display: grid; grid-template-columns: 48px 1fr; gap: 0 var(--s4); padding-block: var(--s4); }
+.habit + .habit { border-top: 2px dotted var(--line); }
+.habit .check {
+  grid-row: span 2; width: 48px; height: 48px; border-radius: 50%;
+  border: 3px solid var(--ring); background: transparent; color: var(--on-brand);
+  display: grid; place-items: center; cursor: pointer; padding: 0;
+  transition: background .15s ease, border-color .15s ease, transform .1s ease;
+}
+.habit .check:active { transform: scale(.92); }
+.habit .check svg { width: 24px; height: 24px; opacity: 0; transform: scale(.6); transition: opacity .15s ease, transform .15s ease; }
+.habit.done .check { background: var(--brand); border-color: var(--brand); }
+.habit.done .check svg { opacity: 1; transform: none; }
+.habit-name { font: 800 1.25rem/1.3 var(--font-display); display: flex; align-items: center; gap: var(--s2); }
+.habit.done .habit-name > span:first-child { text-decoration: line-through; color: var(--ink-2); }
+.habit-meta { color: var(--ink-2); font-size: 0.9375rem; display: flex; align-items: center; gap: var(--s3); min-height: 32px; }
+.habit.done .habit-meta { color: var(--brand); font-weight: 600; }
+.plus {
+  border: 1px solid var(--line); background: var(--sunken); color: var(--ink);
+  border-radius: var(--r-pill); padding: 2px 14px; font: 800 0.9375rem/1.6 var(--font-display); cursor: pointer;
+}
+.plus:active { transform: translateY(1px); }
+.week { grid-column: 2; display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--s2); margin-top: var(--s3); }
+.tile { aspect-ratio: 1; border-radius: 8px; background: var(--tile-empty); }
+.tile.on-lime { background: var(--tile-lime); }
+.tile.on-sky { background: var(--tile-sky); }
+.tile.soft { opacity: .45; }
+.tile.today { outline: 2px solid var(--ring); outline-offset: 2px; }
+.try-note { text-align: center; color: var(--ink-2); font-size: 0.875rem; margin-top: var(--s4); }
+
+/* ---------- Feature sections ---------- */
+.feature { padding-block: var(--section); }
+.feature .wrap { display: grid; gap: var(--s7); align-items: center; }
+.feature h2 { max-width: 12ch; }
+.feature .copy > p { margin-top: var(--s5); }
+.points { list-style: none; margin: var(--s6) 0 0; padding: 0; display: grid; gap: var(--s4); max-width: 46ch; }
+.points li { padding-left: var(--s6); position: relative; }
+.points li::before {
+  content: ""; position: absolute; left: 0; top: .3em; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--brand);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10'/%3E%3C/svg%3E");
+}
+.points li::after {
+  content: ""; position: absolute; left: 6px; top: calc(.3em + 5px); width: 8px; height: 5px;
+  border-left: 3px solid var(--on-brand); border-bottom: 3px solid var(--on-brand);
+  transform: rotate(-45deg) translate(1px, -1px); border-radius: 1px;
+}
+.points strong { font-weight: 700; }
+
+/* iPhone 16 Pro, Natural Titanium: Apple's product bezel (see DESIGN.md). The screenshot sits under the
+   frame PNG, whose screen is transparent. Percentages come from the PNG: 1350x2760, screen 1206x2622 at 72,69. */
+.phone {
+  position: relative;
+  width: min(100%, 330px); margin-inline: auto;
+  aspect-ratio: 1350 / 2760;
+  filter: drop-shadow(0 28px 28px rgba(0, 0, 0, .22));
+}
+.phone picture {
+  position: absolute; left: 5.333%; top: 2.5%; width: 89.333%; height: 95%;
+  overflow: hidden; border-radius: 13.7% / 6.3%;
+}
+.phone picture img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.phone .frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* Two phones side by side (timer) */
+.duo { display: flex; gap: var(--s4); align-items: flex-start; width: 100%; max-width: 580px; margin-inline: auto; }
+.duo .phone { width: calc(50% - 8px); margin: 0; }
+.duo .phone + .phone { margin-top: 56px; }
+
+.recap { width: min(100%, 320px); margin-inline: auto; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); }
+
+@media (min-width: 900px) {
+  .feature .wrap { grid-template-columns: 1fr 1fr; gap: var(--s9); }
+  .feature.flip .visual { order: -1; }
+  .phone { margin-inline: 0; }
+  .feature .visual { display: flex; justify-content: center; }
+}
+
+/* ---------- Also grid ---------- */
+.also { padding-block: var(--section); border-top: 1px solid var(--line); }
+.also h2 { max-width: 14ch; }
+.grid { list-style: none; margin: var(--s7) 0 0; padding: 0; display: grid; gap: var(--s6) var(--s7); }
+.grid li { border-top: 2px solid var(--ink); padding-top: var(--s4); }
+.grid h3 { margin-bottom: var(--s2); }
+.grid p { color: var(--ink-2); max-width: 36ch; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Privacy band ---------- */
+.private { padding-block: var(--s8); }
+.private .band { background: var(--brand); color: var(--on-brand); border-radius: var(--r-lg); padding: var(--s7) var(--s5); text-align: center; }
+.private h2 { font-size: clamp(1.75rem, 5vw, 2.75rem); }
+.private p { margin: var(--s4) auto 0; max-width: 46ch; font-size: 1.125rem; }
+
+/* ---------- Pricing ---------- */
+.price { padding-block: var(--section); }
+.price h2 { max-width: 14ch; }
+.plans { margin-top: var(--s7); display: grid; gap: var(--s5); }
+.plan { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s6) var(--s5); }
+.plan h3 { font-size: 1.5rem; }
+.plan .sub { color: var(--ink-2); margin-top: var(--s1); }
+.plan ul { list-style: none; padding: 0; margin: var(--s5) 0 0; display: grid; gap: var(--s3); }
+.plan li { padding-left: var(--s5); position: relative; }
+.plan li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+@media (min-width: 700px) { .plans { grid-template-columns: repeat(2, 1fr); } .plan { padding: var(--s7) var(--s6); } }
+
+/* ---------- Closing + footer ---------- */
+.closing { padding-block: var(--section) var(--s8); text-align: center; }
+.closing h2 { max-width: 14ch; margin-inline: auto; }
+.closing .hero-cta { margin-top: var(--s6); }
+.foot { border-top: 1px solid var(--line); padding-block: var(--s6) var(--s7); font-size: 0.9375rem; }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s6); align-items: center; justify-content: space-between; }
+.foot nav { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
+.foot .small { color: var(--ink-2); width: 100%; }
+
+/* ---------- Motion ---------- */
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .btn, .habit .check, .habit .check svg { transition: none; }
+}
