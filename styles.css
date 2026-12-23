@@ -29,24 +29,7 @@
   --r-sm: 12px; --r-md: 20px; --r-lg: 32px; --r-pill: 999px;
   --section: 72px;
   --gutter: 16px;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e0e0f;
-    --surface: #1a1a1c;
-    --sunken: #080809;
-    --line: #2a2a2d;
-    --ink: #f2f2f3;
-    --ink-2: #a3a3a9;
-    --brand: #4fd67f;
-    --on-brand: #0e0e0f;
-    --tile-empty: #232326;
-    --tile-lime: #a6db5c;
-    --tile-sky: #6cc0ff;
-    --ring: #707075;
-  }
+  color-scheme: light;
 }
 
 @media (min-width: 900px) {
