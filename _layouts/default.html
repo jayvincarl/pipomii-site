@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Support, Privacy and Terms. Their text is Markdown in the site repo; GitHub Pages wraps it in this. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="theme-color" content="#ebedf0">
+  <meta name="color-scheme" content="light">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:image" content="https://jayvincarl.github.io/pipomii-site/img/share.jpg">
+  <link rel="icon" type="image/png" href="../img/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="preload" href="../fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Pipomii home"><img src="../img/app-icon-192.png" width="36" height="36" alt="">Pipomii</a>
+      <nav aria-label="Main">
+        <a class="wide" href="../#today">Features</a>
+        <a href="../#pricing">Pricing</a>
+        <a href="../support/"{% if page.url == "/support/" %} aria-current="page"{% endif %}>Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <article class="doc">
+{{ content | replace: "pipomii.support@gmail.com", '<a href="mailto:pipomii.support@gmail.com">pipomii.support@gmail.com</a>' }}
+      </article>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Pipomii home"><img src="../img/app-icon-192.png" width="36" height="36" alt="">Pipomii</a>
+      <nav aria-label="Footer">
+        <a href="../privacy/"{% if page.url == "/privacy/" %} aria-current="page"{% endif %}>Privacy</a>
+        <a href="../terms/"{% if page.url == "/terms/" %} aria-current="page"{% endif %}>Terms</a>
+        <a href="../support/"{% if page.url == "/support/" %} aria-current="page"{% endif %}>Support</a>
+        <a href="mailto:pipomii.support@gmail.com">pipomii.support@gmail.com</a>
+      </nav>
+      <p class="small">Tiny moments. Happy progress.</p>
+    </div>
+  </footer>
+</body>
+</html>

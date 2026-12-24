@@ -58,6 +58,7 @@ a:hover { text-decoration-thickness: 2px; }
   clip-path: inset(0 0 0 100%); transition: clip-path .3s ease-in;
 }
 :is(.link, .top nav a, .foot nav a):is(:hover, :focus-visible)::after { clip-path: inset(0); animation: wave-in .4s cubic-bezier(.3, .7, .2, 1); }
+:is(.top, .foot) nav a[aria-current]::after { clip-path: inset(0); animation: none; }
 @keyframes wave-in { from { clip-path: inset(0 100% 0 0); } }
 @media (prefers-reduced-motion: reduce) { :is(.link, .top nav a, .foot nav a)::after { transition: none; animation: none !important; } }
 :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
@@ -223,6 +224,21 @@ h1, h2 { text-wrap: balance; }
 .private .wrap { display: grid; gap: var(--s4) var(--s8); align-items: start; }
 .private .lede { max-width: 52ch; }
 @media (min-width: 760px) { .private .wrap { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Support, Privacy, Terms ---------- */
+/* Markdown pages, wrapped by _layouts/default.html. */
+.doc { max-width: 640px; margin-inline: auto; padding-block: var(--s7) var(--s8); overflow-wrap: break-word; }
+.doc h1 { font-size: clamp(2.25rem, 7vw, 3.25rem); line-height: 1.08; margin-bottom: var(--s5); }
+.doc h2 { font-size: 1.5rem; line-height: 1.25; margin: var(--s7) 0 var(--s3); }
+.doc p + p, .doc ul + p { margin-top: var(--s4); }
+.doc ul { margin: var(--s3) 0 0; padding-left: 1.25em; }
+.doc li + li { margin-top: var(--s1); }
+.doc li::marker { color: var(--ink-2); }
+.doc em { font-style: normal; color: var(--ink-2); }
+.doc a { color: var(--brand); font-weight: 700; }
+/* Support questions: the bold question sits on its own line, with a rule between them. */
+.doc p > strong:first-child { display: block; font-weight: 800; font-size: 1.125rem; line-height: 1.4; margin-bottom: var(--s1); }
+.doc p:has(> strong:first-child) + p { margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--rule); }
 
 /* ---------- Closing + footer ---------- */
 .closing { padding-block: var(--s7) 0; text-align: center; }
