@@ -211,7 +211,12 @@ h1, h2 { text-wrap: balance; }
 .foot { padding-block: var(--s6) var(--s7); font-size: 0.9375rem; }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s6); align-items: center; justify-content: space-between; }
 .foot nav { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
-.foot .small { color: var(--ink-2); width: 100%; }
+.foot nav a { position: relative; padding-block: var(--s2); color: var(--brand); font-weight: 700; text-decoration: none; }
+/* The line draws in from the left, and leaves to the right. */
+.foot nav a::after { content: ""; position: absolute; inset: auto 0 5px; height: 2.5px; border-radius: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .32s cubic-bezier(.3, .7, .2, 1); }
+.foot nav a:is(:hover, :focus-visible)::after { transform: scaleX(1); transform-origin: left; }
+@media (prefers-reduced-motion: reduce) { .foot nav a::after { transition: none; } }
+.foot .small { margin: 0; color: var(--ink-2); width: 100%; max-width: 52ch; text-wrap: balance; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { overflow-x: clip; }
