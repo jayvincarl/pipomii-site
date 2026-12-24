@@ -42,7 +42,7 @@
 (function () {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var frame, last, items = [].map.call(document.querySelectorAll("[data-glide]"), function (el) {
-    return { el: el, y: +el.dataset.glide, x: +el.dataset.slide || 0, tilt: +el.dataset.tilt || 0, now: null };
+    return { el: el, y: +el.dataset.glide, x: +el.dataset.slide || 0, tilt: +el.dataset.tilt || 0, zoom: +el.dataset.zoom || 0, now: null };
   });
 
   // Layout positions, ignoring transforms, so the motion never feeds back into itself.
@@ -69,7 +69,7 @@
       it.now += (goal - it.now) * ease;
       if (Math.abs(goal - it.now) < 0.0005) it.now = goal; else moving = true;
       var k = it.now * it.scale;
-      it.el.style.transform = k ? "translate3d(" + it.x * k + "px," + it.y * k + "px,0) rotate(" + it.tilt * it.now + "deg)" : "none";
+      it.el.style.transform = k ? "translate3d(" + it.x * k + "px," + it.y * k + "px,0) rotate(" + it.tilt * it.now + "deg) scale(" + (1 + it.zoom * it.now) + ")" : "none";
     });
     frame = moving ? requestAnimationFrame(step) : 0;
     if (!moving) last = 0;

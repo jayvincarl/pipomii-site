@@ -175,11 +175,14 @@ h1, h2 { text-wrap: balance; }
 @media (min-width: 760px) { .private .wrap { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- Closing + footer ---------- */
-.closing { padding-block: var(--s7) var(--s8); text-align: center; }
+.closing { padding-block: var(--s7) 0; text-align: center; }
 .closing h2 { max-width: 16ch; margin-inline: auto; }
 .closing .soon { margin-top: var(--s4); }
-.sleep img { width: min(280px, 70vw); margin: 0 auto var(--s4); }
-.foot { border-top: 1px solid var(--line); padding-block: var(--s6) var(--s7); font-size: 0.9375rem; }
+/* The one full-width picture. On phones it crops in on the mascot. */
+.picnic { margin-top: var(--s8); overflow: hidden; }
+.picnic img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+@media (max-width: 699px) { .picnic img { aspect-ratio: 4 / 5; object-position: 43% 50%; } }
+.foot { padding-block: var(--s6) var(--s7); font-size: 0.9375rem; }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s6); align-items: center; justify-content: space-between; }
 .foot nav { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
 .foot .small { color: var(--ink-2); width: 100%; }
