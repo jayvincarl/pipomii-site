@@ -227,8 +227,39 @@
     }
   }
 
+  // The Habits widget: three checks, straight from the Home Screen.
+  var CHECKS = [600, 1450, 2300];
+  function home(c, t, sheet) {
+    var done = CHECKS.filter(function (at) { return t >= at; }).length;
+    if (done < 3) c.drawImage(sheet, 0, 282 + 45 * done, 190, 45, 462, 183, 190, 45);
+    CHECKS.forEach(function (at, i) {
+      c.globalAlpha = 1 - part(t, at, 220);
+      if (c.globalAlpha) c.drawImage(sheet, 0, 94 * i, 570, 94, 80, 236 + 95 * i, 570, 94);
+    });
+    c.globalAlpha = 1;
+    finger(c, t, CHECKS.map(function (at, i) { return [at, 126, 291 + 95 * i]; }));
+  }
+
+  // The Live Activity: arrives once the habits are checked (sooner when the phones are stacked), then counts.
+  var ARRIVES = matchMedia("(min-width: 620px)").matches ? 3100 : 700;
+  function lock(c, t, sheet) {
+    var u = out(part(t, ARRIVES, 560)), n = Math.min(5, Math.max(0, Math.floor((t - ARRIVES) / 1000)));
+    c.save();
+    if (u < 1) {
+      // iOS dims the wallpaper as the card slides up over it. The sheet holds both, side by side,
+      // then the seconds, then the card as it arrives.
+      c.drawImage(sheet, 0, 0, W, H, 0, 0, W, H);
+      c.globalAlpha = u; c.drawImage(sheet, W, 0, W, H, 0, 0, W, H);
+      c.globalAlpha = part(t, ARRIVES, 220); c.translate(0, 110 * (1 - u));
+      c.beginPath(); c.roundRect(22, 1087, 676, 254, 46); c.clip();
+      c.drawImage(sheet, 0, H + 90, W, 270, 0, 1080, W, 270);
+    } else if (n < 5) c.drawImage(sheet, 240 * n, H, 230, 90, 50, 1118, 230, 90);
+    c.restore();
+  }
+
+  // `id` is a section with one phone in it, or a phone.
   function phone(id, length, draw, sheetName, petNames) {
-    var section = document.getElementById(id), box = section.querySelector(".phone"), screen = box.querySelector("picture img");
+    var at = document.getElementById(id), box = at.matches(".phone") ? at : at.querySelector(".phone"), screen = box.querySelector("picture img");
     var layer = document.createElement("div"), stage = document.createElement("div"), canvas = document.createElement("canvas");
     var c = canvas.getContext("2d"), sheet = new Image(), pets = [], state = "loading", seen = false, begun, wait;
     layer.className = "play"; layer.setAttribute("aria-hidden", "true"); stage.className = "stage";
@@ -253,7 +284,7 @@
         if (!e.isIntersecting) { seen = false; clearTimeout(wait); rewind(); }
         else if (e.intersectionRatio >= 0.5 && !seen) { seen = true; if (state === "ready") play(); }
       }, { threshold: [0, 0.5] }).observe(box);
-      section.querySelector(".wrap").addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") replay(); });
+      box.closest(".wrap").addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") replay(); });
     }
 
     // Fetched only as the section gets near.
@@ -275,4 +306,6 @@
   phone("today", 3900, today, "today-play.webp");
   phone("timer", GO + 7600, timer, "timer-play.webp", ["img/mascot/waiting.webp", "img/play/working-small.webp"]);
   phone("progress", 3750, progress);
+  phone("home-screen", 8200, home, "home-play.webp");
+  phone("lock-screen", 8200, lock, "lock-play.webp");
 })();

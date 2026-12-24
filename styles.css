@@ -177,6 +177,12 @@ h1, h2 { text-wrap: balance; }
   .feature.solo .lede { margin-inline: auto; }
 }
 
+/* Home Screen and Lock Screen, side by side once both stay readable. */
+.pair { display: grid; gap: var(--s7); }
+@media (min-width: 620px) {
+  .pair { grid-template-columns: repeat(2, minmax(0, 330px)); justify-content: center; gap: clamp(var(--s5), 6vw, var(--s8)); }
+}
+
 /* ---------- Rest days + smaller things ---------- */
 .rest { padding-block: var(--section); }
 .rest .wrap { display: grid; gap: var(--s6) var(--s8); align-items: center; }
