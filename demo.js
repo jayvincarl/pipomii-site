@@ -9,18 +9,27 @@
     $("[data-time]").textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0");
   }
 
-  // The animation is large, so the small still picture shows until it has loaded.
+  // The animations are large, so each one's small still picture shows until it has loaded.
   var ready = {}, wanted;
+  function load(name, then) {
+    if (ready[name]) return then && then();
+    var file = new Image();
+    file.onload = function () { ready[name] = true; if (then) then(); };
+    file.src = "img/mascot/" + name + ".webp";
+  }
+  function put(name) {
+    var src = "img/mascot/" + name + ".webp";
+    if (picture.getAttribute("src") !== src) picture.src = src;
+  }
   function show(name) {
-    var src = wanted = "img/mascot/" + name + ".webp";
-    if (ready[src]) { if (picture.getAttribute("src") !== src) picture.src = src; return; }
-    var load = new Image();
-    load.onload = function () { ready[src] = true; if (wanted === src) picture.src = src; };
-    load.src = src;
+    wanted = name;
+    if (name === "afk") return load(name, function () { if (wanted === name) put(name); });
+    if (still || !ready[name]) load(name + "-still", function () { if (wanted === name && (still || !ready[name])) put(name + "-still"); });
+    if (!still) load(name, function () { if (wanted === name) put(name); });
   }
 
   function paint() {
-    show(started && !running ? "afk" : still ? "working-still" : "working");
+    show(running ? "working" : started ? "afk" : "waiting");
     $("[data-hint]").innerHTML = running ? "we're focusing!<br>tap to pause" : started ? "paused.<br>tap to carry on" : "psst, tap me<br>to start a timer";
     button.setAttribute("aria-label", running ? "Pause timer" : "Start timer");
   }
@@ -35,6 +44,9 @@
     paint();
   });
   paint();
+  // Fetched ahead, so a tap changes the picture at once.
+  load("working-still"); load("afk");
+  if (!still) ["pointerenter", "focus"].forEach(function (on) { button.addEventListener(on, function () { load("working"); }, { once: true }); });
 })();
 
 // Phones and art glide into place as you scroll, easing toward the scroll position.
