@@ -144,11 +144,15 @@ h1, h2 { text-wrap: balance; }
   aspect-ratio: 1350 / 2760;
   filter: drop-shadow(0 28px 28px rgba(0, 0, 0, .22));
 }
-.phone picture {
+.phone picture, .phone .play {
   position: absolute; left: 5.333%; top: 2.5%; width: 89.333%; height: 95%;
   overflow: hidden; border-radius: 13.7% / 6.3%;
 }
 .phone picture img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* What the app does, played over the screenshot by demo.js. Same shape as the picture, so nothing shifts. */
+.play .stage { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 720 / 1558; transform: translateX(-50%); transition: opacity .25s ease; }
+.play canvas { display: block; width: 100%; height: 100%; }
+.play img { position: absolute; left: 20.28%; top: 45.06%; width: 59.44%; height: 27.34%; }
 .phone .frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .recap { width: min(100%, 400px); margin-inline: auto; border-radius: var(--r-lg); }
 

@@ -135,3 +135,144 @@
     watch.observe(row);
   });
 })();
+
+// The three feature phones act out the app: checking off habits, running the timer, filling in the days.
+// Each plays once when it scrolls into view and rests on its screenshot. Pointing at the section again,
+// or scrolling away and back, replays it. Without this script, or under reduced motion, it is the screenshot.
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.IntersectionObserver) return;
+  var GRAY = "#EBEDF0", GREEN = "#067A33", W = 720, H = 1558;
+
+  function part(t, start, length) { return Math.min(1, Math.max(0, (t - start) / length)); }
+  function out(p) { return 1 - Math.pow(1 - p, 3); }
+  function both(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(2 - 2 * p, 2) / 2; }
+  function dot(c, x, y, r) { c.beginPath(); c.arc(x, y, Math.max(0, r), 0, 7); }
+  function square(c, x, y, size, r) {
+    c.beginPath(); c.moveTo(x + r, y);
+    c.arcTo(x + size, y, x + size, y + size, r); c.arcTo(x + size, y + size, x, y + size, r);
+    c.arcTo(x, y + size, x, y, r); c.arcTo(x, y, x + size, y, r); c.fill();
+  }
+
+  // A fingertip that glides between taps and presses in on each. stops: [time, x, y].
+  function finger(c, t, stops) {
+    var first = stops[0], last = stops[stops.length - 1];
+    var show = part(t, first[0] - 550, 250) * (1 - part(t, last[0] + 200, 250));
+    if (!show) return;
+    var x = first[1], y = first[2] + 90 * (1 - out(part(t, first[0] - 550, 450))), press = 0;
+    stops.forEach(function (s, i) {
+      if (i) { var p = both(part(t, s[0] - 520, 420)); x += (s[1] - x) * p; y += (s[2] - y) * p; }
+      press = Math.max(press, part(t, s[0] - 90, 90) * (1 - part(t, s[0] + 40, 180)));
+    });
+    c.fillStyle = "rgba(17,17,17," + (0.16 + 0.1 * press) * show + ")";
+    dot(c, x, y, 38 - 8 * press); c.fill();
+  }
+
+  // Today: three habits get checked. Timings are the app's own (HabitRow.play).
+  var ROWS = [[223, 256], [357, 389.5], [624, 657]], TAPS = [900, 1900, 2900];
+  var tick = window.Path2D && new Path2D("M10.4 16.6 14.5 20.4 21.6 11.9");
+  function today(c, t, sheet) {
+    var done = TAPS.filter(function (at) { return t >= at; }).length;
+    if (done < 3) c.drawImage(sheet, 0, 216 + 36 * done + 6, 320, 30, 36, 154, 320, 30);
+    ROWS.forEach(function (row, i) {
+      var u = t - TAPS[i], y = row[0];
+      if (u < 0) return c.drawImage(sheet, 0, 72 * i, 320, 72, 36, y, 320, 72);
+      var strike = both(part(u, 340, 300)), names = 84 + 236 * strike, fill = out(part(u, 0, 180)), draw = out(part(u, 140, 220));
+      if (strike < 1) c.drawImage(sheet, names, 72 * i, 320 - names, 37, 36 + names, y, 320 - names, 37);
+      if (draw === 1) return;
+      c.fillStyle = GRAY; c.fillRect(38, y, 62, 72);
+      c.globalAlpha = 1 - fill; c.strokeStyle = "#65656A"; c.lineWidth = 3.3; dot(c, 68.5, row[1], 24.6); c.stroke();
+      c.globalAlpha = fill; c.fillStyle = GREEN; dot(c, 68.5, row[1], 26.2 * (0.6 + 0.4 * fill)); c.fill();
+      c.globalAlpha = 1;
+      if (!draw) return;
+      c.save(); c.translate(42.5, row[1] - 26); c.scale(1.625, 1.625);
+      c.strokeStyle = "#fff"; c.lineWidth = 4.2; c.lineCap = c.lineJoin = "round"; c.setLineDash([17 * draw, 40]); c.stroke(tick); c.restore();
+    });
+    finger(c, t, TAPS.map(function (at, i) { return [at, 76, ROWS[i][1] + 8]; }));
+  }
+
+  // Timer: Start is tapped, the mascot gets to work, and the clock counts down in real seconds.
+  var GO = 1500;
+  function timer(c, t, sheet, screen, pets) {
+    var on = t >= GO, seconds = Math.floor((t - GO) / 1000), gone = part(t, GO, 220);
+    c.fillStyle = GRAY; c.fillRect(140, 690, 440, 415);
+    if (seconds < 7) c.drawImage(sheet, 0, 125 * Math.max(0, seconds), 400, 125, 160, 335, 400, 125);
+    if (gone < 1) {
+      c.globalAlpha = 1 - gone; c.fillRect(290, 1350, 140, 70);
+      c.drawImage(sheet, 0, 875, 400, 140, 160, 470, 400, 140);
+      c.drawImage(sheet, 0, 1015, 140, 140, 290, 1205, 140, 140);
+      c.globalAlpha = 1;
+    }
+    pets[0].style.visibility = on ? "hidden" : ""; pets[1].style.visibility = on ? "" : "hidden";
+    finger(c, t, [[GO, 366, 1290]]);
+  }
+
+  // Progress: the days fill in from the oldest to today. Squares are 23 wide, 27.77 apart.
+  var STEP = 27.77, DAYS = 19 * 7 + 4;
+  function progress(c, t, sheet, screen) {
+    for (var i = 0; i < DAYS; i++) {
+      var col = Math.floor(i / 7), x = 105.3 + STEP * col, y = 443.4 + STEP * (i % 7), today = i === DAYS - 1;
+      var p = part(t, 500 + (today ? 2750 : 2300 * i / DAYS), today ? 420 : 260);
+      if (p === 1) continue;
+      var edge = today ? 5 : 3; // Today's square has an outline around it.
+      c.fillStyle = "#fff"; c.fillRect(x - edge, y - edge, 22.5 + 2 * edge, 22.5 + 2 * edge);
+      c.fillStyle = "#E2E4E9"; square(c, x, y, 23, 5.5);
+      if (p) {
+        var k = today ? 1 + 2.7 * Math.pow(p - 1, 3) + 1.7 * Math.pow(p - 1, 2) : 0.5 + 0.5 * out(p), from = 22.5 + 2 * edge, size = from * k, off = (from - size) / 2 - edge;
+        c.globalAlpha = Math.min(1, p * 2); c.drawImage(screen, x - edge, y - edge, from, from, x + off, y + off, size, size); c.globalAlpha = 1;
+      }
+      if (!col) { // The map fades out at its left edge.
+        var fade = c.createLinearGradient(100, 0, 134, 0); fade.addColorStop(0, "#fff"); fade.addColorStop(1, "rgba(255,255,255,0)");
+        c.fillStyle = fade; c.fillRect(x - 3, y - 3, 28.5, 28.5);
+      }
+    }
+  }
+
+  function phone(id, length, draw, sheetName, petNames) {
+    var section = document.getElementById(id), box = section.querySelector(".phone"), screen = box.querySelector("picture img");
+    var layer = document.createElement("div"), stage = document.createElement("div"), canvas = document.createElement("canvas");
+    var c = canvas.getContext("2d"), sheet = new Image(), pets = [], state = "loading", seen = false, begun, wait;
+    layer.className = "play"; layer.setAttribute("aria-hidden", "true"); stage.className = "stage";
+    canvas.width = W; canvas.height = H;
+    stage.appendChild(canvas); layer.appendChild(stage);
+
+    function paint(t) { c.clearRect(0, 0, W, H); draw(c, t, sheet, screen, pets); }
+    function rewind() { state = "ready"; paint(0); stage.style.opacity = 1; }
+    function frame(now) {
+      if (state !== "playing") return;
+      if (!begun) begun = now;
+      if (now - begun >= length) { state = "done"; stage.style.opacity = 0; return; }
+      paint(now - begun); requestAnimationFrame(frame);
+    }
+    function play() { state = "playing"; begun = 0; requestAnimationFrame(frame); }
+    function replay() { if (state !== "done") return; rewind(); state = "waiting"; wait = setTimeout(play, 300); }
+
+    function start() {
+      box.insertBefore(layer, box.querySelector(".frame")); rewind();
+      new IntersectionObserver(function (entries) {
+        var e = entries[entries.length - 1];
+        if (!e.isIntersecting) { seen = false; clearTimeout(wait); rewind(); }
+        else if (e.intersectionRatio >= 0.5 && !seen) { seen = true; if (state === "ready") play(); }
+      }, { threshold: [0, 0.5] }).observe(box);
+      section.querySelector(".wrap").addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") replay(); });
+    }
+
+    // Fetched only as the section gets near.
+    var near = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      near.disconnect(); screen.loading = "eager";
+      var files = [screen];
+      if (sheetName) { sheet.src = "img/play/" + sheetName; files.push(sheet); }
+      (petNames || []).forEach(function (src) {
+        var pet = new Image(); pet.alt = ""; pet.src = src; pets.push(pet); stage.appendChild(pet); files.push(pet);
+      });
+      Promise.all(files.map(function (f) {
+        return f.complete && f.naturalWidth ? 0 : new Promise(function (ok, no) { f.addEventListener("load", ok); f.addEventListener("error", no); });
+      })).then(start, function () {});
+    }, { rootMargin: "1200px 0px" });
+    near.observe(box);
+  }
+
+  phone("today", 3900, today, "today-play.webp");
+  phone("timer", GO + 7600, timer, "timer-play.webp", ["img/mascot/waiting.webp", "img/play/working-small.webp"]);
+  phone("progress", 3750, progress);
+})();
