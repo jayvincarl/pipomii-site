@@ -136,7 +136,7 @@
   });
 })();
 
-// The three feature phones act out the app: checking off habits, running the timer, filling in the days.
+// The feature phones act out the app: checking off habits, running the timer, filling in the days, and the widgets.
 // Each plays once when it scrolls into view and rests on its screenshot. Pointing at the section again,
 // or scrolling away and back, replays it. Without this script, or under reduced motion, it is the screenshot.
 (function () {
@@ -227,39 +227,56 @@
     }
   }
 
-  // The Habits widget: three checks, straight from the Home Screen.
-  var CHECKS = [600, 1450, 2300];
-  function home(c, t, sheet) {
-    var done = CHECKS.filter(function (at) { return t >= at; }).length;
-    if (done < 3) c.drawImage(sheet, 0, 282 + 45 * done, 190, 45, 462, 183, 190, 45);
-    CHECKS.forEach(function (at, i) {
-      c.globalAlpha = 1 - part(t, at, 220);
-      if (c.globalAlpha) c.drawImage(sheet, 0, 94 * i, 570, 94, 80, 236 + 95 * i, 570, 94);
-    });
-    c.globalAlpha = 1;
-    finger(c, t, CHECKS.map(function (at, i) { return [at, 126, 291 + 95 * i]; }));
-  }
-
-  // The Live Activity: arrives once the habits are checked (sooner when the phones are stacked), then counts.
-  var ARRIVES = matchMedia("(min-width: 620px)").matches ? 3100 : 700;
-  function lock(c, t, sheet) {
-    var u = out(part(t, ARRIVES, 560)), n = Math.min(5, Math.max(0, Math.floor((t - ARRIVES) / 1000)));
+  // Widgets: three habits are checked on the Home Screen, a swipe brings the heat map, then the phone locks with a timer running.
+  // The sheet's top row is the wallpaper, the Lock Screen and the Lock Screen dimmed; below are the two pages and the small pieces.
+  var CHECKS = [700, 1500, 2300], SWIPE = 3500, TODAY = 4500, SLEEP = 6500, WAKE = 7050, CARD = 7800;
+  function widgets(c, t, sheet) {
+    function piece(x, y, w, h, toX, toY) { c.drawImage(sheet, x, y, w, h, toX, toY, w, h); }
+    if (t < WAKE) {
+      var drag = both(part(t, SWIPE, 300)), slide = W * (0.45 * drag + 0.55 * out(part(t, SWIPE + 260, 420)));
+      piece(0, 0, W, H, 0, 0);
+      if (t >= SWIPE && t < SWIPE + 1500) piece(slide < W / 2 ? 1590 : 1740, 2260, 142, 58, 290, 1245);
+      if (slide < W) {
+        piece(0, H, W, 1140, -slide, 100);
+        var done = CHECKS.filter(function (at) { return t >= at; }).length;
+        if (done < 3) piece(1440 + 200 * done, 1840, 190, 45, 462 - slide, 183);
+        CHECKS.forEach(function (at, i) {
+          c.globalAlpha = 1 - part(t, at, 220);
+          if (c.globalAlpha) piece(1440, H + 94 * i, 570, 94, 80 - slide, 236 + 95 * i);
+        });
+        c.globalAlpha = 1;
+      }
+      if (slide) {
+        piece(W, H, W, 1140, W - slide, 100);
+        // Today's square fills in, for the habits just checked.
+        var p = part(t, TODAY, 420), x = 610.5 + W - slide, y = 348;
+        if (p < 1) {
+          c.fillStyle = "#E2E4E9"; square(c, x, y, 22.5, 5);
+          var k = p && 1 + 2.7 * Math.pow(p - 1, 3) + 1.7 * Math.pow(p - 1, 2);
+          if (k) c.drawImage(sheet, W + 610.5, H + 248, 22.5, 22.5, x + 11.25 * (1 - k), y + 11.25 * (1 - k), 22.5 * k, 22.5 * k);
+        }
+      }
+      finger(c, t, CHECKS.map(function (at, i) { return [at, 126, 291 + 95 * i]; }));
+      var touch = part(t, SWIPE - 250, 200) * (1 - part(t, SWIPE + 260, 200));
+      if (touch) { c.fillStyle = "rgba(17,17,17," + 0.26 * touch + ")"; dot(c, 540 - 324 * drag, 960, 32); c.fill(); }
+      c.fillStyle = "rgba(0,0,0," + part(t, SLEEP, 220) + ")"; c.fillRect(0, 0, W, H);
+      return;
+    }
+    // iOS dims the wallpaper as the timer slides up over it.
+    var u = out(part(t, CARD, 560)), n = Math.floor((t - CARD) / 1000);
     c.save();
-    if (u < 1) {
-      // iOS dims the wallpaper as the card slides up over it. The sheet holds both, side by side,
-      // then the seconds, then the card as it arrives.
-      c.drawImage(sheet, 0, 0, W, H, 0, 0, W, H);
-      c.globalAlpha = u; c.drawImage(sheet, W, 0, W, H, 0, 0, W, H);
-      c.globalAlpha = part(t, ARRIVES, 220); c.translate(0, 110 * (1 - u));
-      c.beginPath(); c.roundRect(22, 1087, 676, 254, 46); c.clip();
-      c.drawImage(sheet, 0, H + 90, W, 270, 0, 1080, W, 270);
-    } else if (n < 5) c.drawImage(sheet, 240 * n, H, 230, 90, 50, 1118, 230, 90);
+    piece(W, 0, W, H, 0, 0);
+    c.globalAlpha = u; piece(2 * W, 0, W, H, 0, 0);
+    c.globalAlpha = part(t, CARD, 220); c.translate(0, 110 * (1 - u));
+    c.beginPath(); c.roundRect(22, 1087, 676, 254, 46); c.clip();
+    piece(1440, 1985, W, 270, 0, 1080);
+    if (n > 0) piece(1440 + 240 * Math.min(n, 2), 1890, 230, 90, 50, 1118);
     c.restore();
+    c.fillStyle = "rgba(0,0,0," + (1 - part(t, WAKE, 380)) + ")"; c.fillRect(0, 0, W, H);
   }
 
-  // `id` is a section with one phone in it, or a phone.
   function phone(id, length, draw, sheetName, petNames) {
-    var at = document.getElementById(id), box = at.matches(".phone") ? at : at.querySelector(".phone"), screen = box.querySelector("picture img");
+    var box = document.querySelector("#" + id + " .phone"), screen = box.querySelector("picture img");
     var layer = document.createElement("div"), stage = document.createElement("div"), canvas = document.createElement("canvas");
     var c = canvas.getContext("2d"), sheet = new Image(), pets = [], state = "loading", seen = false, begun, wait;
     layer.className = "play"; layer.setAttribute("aria-hidden", "true"); stage.className = "stage";
@@ -306,6 +323,5 @@
   phone("today", 3900, today, "today-play.webp");
   phone("timer", GO + 7600, timer, "timer-play.webp", ["img/mascot/waiting.webp", "img/play/working-small.webp"]);
   phone("progress", 3750, progress);
-  phone("home-screen", 8200, home, "home-play.webp");
-  phone("lock-screen", 8200, lock, "lock-play.webp");
+  phone("widgets", CARD + 3000, widgets, "widgets-play.webp");
 })();
