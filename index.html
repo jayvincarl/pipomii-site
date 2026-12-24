@@ -42,21 +42,31 @@
       </div>
     </section>
 
-    <!-- Today + timer -->
-    <section class="pair" aria-label="Today and the timer">
+    <!-- Today -->
+    <section class="feature" id="today" aria-labelledby="today-title">
       <div class="wrap">
-        <div class="item" id="today">
-          <h2>Your whole day on one list</h2>
+        <div class="copy">
+          <h2 id="today-title">Your whole day on one list</h2>
           <p class="lede">Habits you check off, glasses of water you count, things you time. See what's done and what's left.</p>
-          <div class="phone" data-glide="70">
+        </div>
+        <div class="visual">
+          <div class="phone" data-glide="110">
             <picture><img src="img/today-light.png" width="720" height="1558" loading="lazy" alt="The Today screen: a list of activities, each with a check, ring or play button and how far along it is."></picture>
             <img class="frame" src="img/iphone-frame.png" width="700" height="1431" alt="" loading="lazy">
           </div>
         </div>
-        <div class="item" id="timer">
-          <h2>A timer that keeps you company</h2>
+      </div>
+    </section>
+
+    <!-- Timer -->
+    <section class="feature solo" id="timer" aria-labelledby="timer-title">
+      <div class="wrap">
+        <div class="copy">
+          <h2 id="timer-title">A timer that keeps you company</h2>
           <p class="lede">Count up until you're finished, or use Pomodoro with rounds and breaks. Add a note if you want to remember where you stopped.</p>
-          <div class="phone" data-glide="150">
+        </div>
+        <div class="visual">
+          <div class="phone" data-glide="110">
             <picture><img src="img/timer-light.png" width="720" height="1558" loading="lazy" alt="A running Pomodoro timer: 24 minutes 53 seconds left in round 1, with a pause button."></picture>
             <img class="frame" src="img/iphone-frame.png" width="700" height="1431" alt="" loading="lazy">
           </div>
@@ -65,7 +75,7 @@
     </section>
 
     <!-- Progress -->
-    <section class="feature" id="progress" aria-labelledby="progress-title">
+    <section class="feature flip" id="progress" aria-labelledby="progress-title">
       <div class="wrap">
         <div class="copy">
           <h2 id="progress-title">Watch the days fill in</h2>
@@ -81,14 +91,14 @@
     </section>
 
     <!-- Share -->
-    <section class="feature flip" id="share" aria-labelledby="share-title">
+    <section class="feature" id="share" aria-labelledby="share-title">
       <div class="wrap">
         <div class="copy">
           <h2 id="share-title">Send someone your week</h2>
           <p class="lede">Turn a week, month or year into a picture. It shows totals and days only, never activity names or notes.</p>
         </div>
         <div class="visual">
-          <img class="recap" data-glide="110" data-tilt="-7" src="img/recap-week.png" width="640" height="853" loading="lazy" alt="A share card titled My Week: the mascot holding a trophy on a picnic blanket, above 4 hours 15 minutes tracked last week and a bar for each day.">
+          <img class="recap" data-glide="110" data-tilt="7" src="img/recap-week.png" width="640" height="853" loading="lazy" alt="A share card titled My Week: the mascot holding a trophy on a picnic blanket, above 4 hours 15 minutes tracked last week and a bar for each day.">
         </div>
       </div>
     </section>
