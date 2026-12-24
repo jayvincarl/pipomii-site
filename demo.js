@@ -20,7 +20,7 @@
   }
 
   function paint() {
-    show(started && !running ? "paused" : still ? "working-still" : "working");
+    show(started && !running ? "afk" : still ? "working-still" : "working");
     $("[data-hint]").innerHTML = running ? "← we're focusing!<br>tap to pause" : started ? "← paused.<br>tap to carry on" : "← psst, tap me<br>to start a timer";
     button.setAttribute("aria-label", running ? "Pause timer" : "Start timer");
   }
