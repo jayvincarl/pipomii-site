@@ -69,17 +69,22 @@ h1, h2 { text-wrap: balance; }
 .lede { font-size: 1.125rem; line-height: 1.6; color: var(--ink-2); max-width: 46ch; }
 
 /* ---------- Cursor ---------- */
-/* A native cursor image, so it never lags. Green to browse, ink over anything you can press. */
+/* A native cursor image, so it never lags. Green everywhere, ink over text links. */
 @media (hover: hover) and (pointer: fine) {
   html {
     cursor: url("img/cursor/arrow.png?v=3") 5 5, auto;
     cursor: image-set(url("img/cursor/arrow.png?v=3") 1x, url("img/cursor/arrow@2x.png?v=3") 2x) 5 5, auto;
   }
-  a, button, .mascot {
+  button { cursor: inherit; }
+  a {
     cursor: url("img/cursor/link.png?v=3") 5 5, pointer;
     cursor: image-set(url("img/cursor/link.png?v=3") 1x, url("img/cursor/link@2x.png?v=3") 2x) 5 5, pointer;
   }
 }
+
+/* A few short rays at the pointer on each click (demo.js). They leave out the side the arrow covers. */
+.spark { position: fixed; z-index: 20; width: 0; height: 0; pointer-events: none; }
+.spark i { position: absolute; left: -1.25px; top: -3.5px; width: 2.5px; height: 7px; border-radius: 2px; background: var(--brand); }
 
 /* ---------- Top bar ---------- */
 .top { padding-block: var(--s4); }

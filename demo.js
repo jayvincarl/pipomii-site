@@ -81,3 +81,27 @@
   addEventListener("load", measure);
   measure();
 })();
+
+// A small spark where the mouse clicks. Mouse only, and off under reduced motion.
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate) return;
+  addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    var spark = document.createElement("span");
+    spark.className = "spark";
+    spark.setAttribute("aria-hidden", "true");
+    spark.style.left = e.clientX + "px";
+    spark.style.top = e.clientY + "px";
+    // Degrees clockwise from straight up. The arrow sits between 90 and 180.
+    [-125, -85, -45, -5, 35].forEach(function (angle) {
+      var ray = spark.appendChild(document.createElement("i")), turn = "rotate(" + angle + "deg) ";
+      ray.animate([
+        { transform: turn + "translateY(-7px) scaleY(.3)", opacity: 1 },
+        { transform: turn + "translateY(-13px) scaleY(1)", opacity: 1, offset: 0.65 },
+        { transform: turn + "translateY(-18px) scaleY(.2)", opacity: 0 }
+      ], { duration: 460, easing: "cubic-bezier(.3,.5,.5,1)", fill: "both" });
+    });
+    document.body.appendChild(spark);
+    setTimeout(function () { spark.remove(); }, 480);
+  });
+})();
