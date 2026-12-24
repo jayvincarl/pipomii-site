@@ -153,7 +153,8 @@ h1, h2 { text-wrap: balance; }
 .rest .wrap { display: grid; gap: var(--s6) var(--s8); align-items: center; }
 .rest .lede { margin-top: var(--s4); }
 .sofa img { width: min(100%, 520px); margin-inline: auto; }
-.more { margin: var(--s6) 0 0; display: grid; gap: var(--s4); }
+.more { margin: var(--s6) 0 0; }
+.more > div { padding-block: var(--s3); border-top: 1px solid var(--rule); }
 .more dt { font-weight: 800; }
 .more dd { margin: 0; color: var(--ink-2); max-width: 46ch; }
 @media (min-width: 760px) { .rest .wrap { grid-template-columns: 1fr 1fr; } }
