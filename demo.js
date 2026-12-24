@@ -35,15 +35,49 @@
     paint();
   });
   paint();
+})();
 
-  // Gentle rise on scroll. Skipped for reduced motion, and the content is visible without JS.
-  var items = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window) || still) {
-    items.forEach(function (el) { el.classList.add("in"); });
-    return;
+// Phones and art glide into place as you scroll, easing toward the scroll position.
+// Text never moves or hides, the page keeps its normal scrolling, and reduced motion turns this off.
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var frame, last, items = [].map.call(document.querySelectorAll("[data-glide]"), function (el) {
+    return { el: el, y: +el.dataset.glide, x: +el.dataset.slide || 0, tilt: +el.dataset.tilt || 0, now: null };
+  });
+
+  // Layout positions, ignoring transforms, so the motion never feeds back into itself.
+  function measure() {
+    var view = innerHeight, max = document.documentElement.scrollHeight - view;
+    var scale = innerWidth < 760 ? 0.45 : 1;
+    items.forEach(function (it) {
+      var top = 0, node = it.el;
+      while (node) { top += node.offsetTop; node = node.offsetParent; }
+      it.scale = scale;
+      it.end = Math.min(top - view * 0.35, max);
+      it.start = Math.min(top - view, it.end - 1);
+    });
+    wake();
   }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-  }, { rootMargin: "0px 0px -8% 0px" });
-  items.forEach(function (el) { io.observe(el); });
+
+  function step(time) {
+    var ease = 1 - Math.exp(-(Math.min(time - (last || time - 16), 50)) / 110), moving = false;
+    last = time;
+    items.forEach(function (it) {
+      var p = Math.min(1, Math.max(0, (scrollY - it.start) / (it.end - it.start)));
+      var goal = Math.pow(1 - p, 2);
+      if (it.now === null) it.now = goal;
+      it.now += (goal - it.now) * ease;
+      if (Math.abs(goal - it.now) < 0.0005) it.now = goal; else moving = true;
+      var k = it.now * it.scale;
+      it.el.style.transform = k ? "translate3d(" + it.x * k + "px," + it.y * k + "px,0) rotate(" + it.tilt * it.now + "deg)" : "none";
+    });
+    frame = moving ? requestAnimationFrame(step) : 0;
+    if (!moving) last = 0;
+  }
+  function wake() { if (!frame) frame = requestAnimationFrame(step); }
+
+  addEventListener("scroll", wake, { passive: true });
+  addEventListener("resize", measure);
+  addEventListener("load", measure);
+  measure();
 })();

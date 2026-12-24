@@ -4,17 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pipomii: tiny moments, happy progress</title>
-  <meta name="description" content="Pipomii is a simple timer and habit tracker for iPhone. Time your focus, tap your habits, and watch the days fill in. No account, no tracking.">
+  <meta name="description" content="Pipomii is a simple timer and habit tracker for iPhone. Time your focus, tap your habits, and watch the days fill in. No account, no ads.">
   <meta name="theme-color" content="#ebedf0">
   <meta name="color-scheme" content="light">
   <meta property="og:title" content="Pipomii: tiny moments, happy progress">
   <meta property="og:description" content="A simple timer and habit tracker for iPhone.">
-  <meta property="og:image" content="img/app-icon-192.png">
+  <meta property="og:image" content="https://jayvincarl.github.io/pipomii-site/img/app-icon.png">
   <link rel="icon" type="image/png" href="img/favicon.png?v=2">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -34,45 +33,31 @@
           <p class="chip" data-time aria-hidden="true">25:00</p>
           <p class="hand" data-hint aria-hidden="true">← psst, tap me<br>to start a timer</p>
         </div>
-        <h1 id="hero-title">Tiny moments. Happy progress<span class="dot">.</span></h1>
-        <p class="lede">I'll sit with you while you focus, and count the little wins.</p>
+        <h1 id="hero-title">Tiny moments. Happy progress.</h1>
+        <p class="lede">A timer and habit tracker for iPhone, with someone small to sit beside you while you focus.</p>
         <div class="hero-cta">
           <!-- When the app has a store page, swap this for Apple's "Download on the App Store" badge linking to it. -->
-          <span class="pill">Coming soon</span>
+          <p class="soon">Coming soon to the App Store</p>
         </div>
       </div>
     </section>
 
-    <!-- Today -->
-    <section class="feature" id="today" aria-labelledby="today-title">
+    <!-- Today + timer -->
+    <section class="pair" aria-label="Today and the timer">
       <div class="wrap">
-        <div class="copy reveal">
-          <h2 id="today-title">See what's left<span class="dot">.</span></h2>
-          <p class="lede">A timer and habit tracker for iPhone. Your whole day sits on one list: what's done and what's left.</p>
-        </div>
-        <div class="visual reveal">
-          <div class="phone">
-            <picture>
-              <img src="img/today-light.png" width="720" height="1558" loading="lazy" alt="The Today screen: a list of activities, each with a check, ring or play button and how far along it is.">
-            </picture>
+        <div class="item" id="today">
+          <h2>Your whole day on one list</h2>
+          <p class="lede">Habits you check off, glasses of water you count, things you time. See what's done and what's left.</p>
+          <div class="phone" data-glide="70">
+            <picture><img src="img/today-light.png" width="720" height="1558" loading="lazy" alt="The Today screen: a list of activities, each with a check, ring or play button and how far along it is."></picture>
             <img class="frame" src="img/iphone-frame.png" width="700" height="1431" alt="" loading="lazy">
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Timer -->
-    <section class="feature flip" id="timer" aria-labelledby="timer-title">
-      <div class="wrap">
-        <div class="copy reveal">
-          <h2 id="timer-title">Start. Focus. Done<span class="dot">.</span></h2>
-          <p class="lede">A big, calm timer. Count up, or count down with Pomodoro.</p>
-        </div>
-        <div class="visual reveal">
-          <div class="phone">
-            <picture>
-              <img src="img/timer-light.png" width="720" height="1558" loading="lazy" alt="A running Pomodoro timer: 24 minutes 53 seconds left in round 1, with a pause button.">
-            </picture>
+        <div class="item" id="timer">
+          <h2>A timer that keeps you company</h2>
+          <p class="lede">Count up until you're finished, or use Pomodoro with rounds and breaks. Add a note if you want to remember where you stopped.</p>
+          <div class="phone" data-glide="150">
+            <picture><img src="img/timer-light.png" width="720" height="1558" loading="lazy" alt="A running Pomodoro timer: 24 minutes 53 seconds left in round 1, with a pause button."></picture>
             <img class="frame" src="img/iphone-frame.png" width="700" height="1431" alt="" loading="lazy">
           </div>
         </div>
@@ -82,15 +67,13 @@
     <!-- Progress -->
     <section class="feature" id="progress" aria-labelledby="progress-title">
       <div class="wrap">
-        <div class="copy reveal">
-          <h2 id="progress-title">Watch the days fill in<span class="dot">.</span></h2>
-          <p class="lede">A map that gets greener each time you meet your goals.</p>
+        <div class="copy">
+          <h2 id="progress-title">Watch the days fill in</h2>
+          <p class="lede">Every square is a day. The more of your goals you meet, the greener it gets. Tap one to see what you did.</p>
         </div>
-        <div class="visual reveal">
-          <div class="phone">
-            <picture>
-              <img src="img/progress-light.png" width="720" height="1558" loading="lazy" alt="The Progress screen: an activity map of the last few months, shaded by goals met, above a checklist of the chosen day's goals.">
-            </picture>
+        <div class="visual">
+          <div class="phone" data-glide="110">
+            <picture><img src="img/progress-light.png" width="720" height="1558" loading="lazy" alt="The Progress screen: an activity map of the last few months, shaded by goals met, above a checklist of the chosen day's goals."></picture>
             <img class="frame" src="img/iphone-frame.png" width="700" height="1431" alt="" loading="lazy">
           </div>
         </div>
@@ -100,39 +83,32 @@
     <!-- Share -->
     <section class="feature flip" id="share" aria-labelledby="share-title">
       <div class="wrap">
-        <div class="copy reveal">
-          <h2 id="share-title">A week worth sharing<span class="dot">.</span></h2>
-          <p class="lede">Turn your week, month or year into a picture, ready to send. It shows totals and days only, never activity names or notes.</p>
+        <div class="copy">
+          <h2 id="share-title">Send someone your week</h2>
+          <p class="lede">Turn a week, month or year into a picture. It shows totals and days only, never activity names or notes.</p>
         </div>
-        <div class="visual reveal">
-          <div class="recap">
-            <img src="img/recap-week.png" width="640" height="853" loading="lazy" alt="A share card titled My Week: the mascot holding a trophy on a picnic blanket, above 4 hours 15 minutes tracked last week and a bar for each day.">
-          </div>
+        <div class="visual">
+          <img class="recap" data-glide="110" data-tilt="-7" src="img/recap-week.png" width="640" height="853" loading="lazy" alt="A share card titled My Week: the mascot holding a trophy on a picnic blanket, above 4 hours 15 minutes tracked last week and a bar for each day.">
         </div>
       </div>
     </section>
 
-    <!-- Also -->
-    <section class="also" aria-labelledby="also-title">
+    <!-- Rest days and the smaller things -->
+    <section class="rest" aria-labelledby="rest-title">
       <div class="wrap">
-        <h2 id="also-title" class="reveal">The rest, quietly<span class="dot">.</span></h2>
-        <ul class="grid">
-          <li class="reveal"><h3>Widgets</h3><p>On your Home Screen and Lock Screen, so you can see what's left without opening the app.</p></li>
-          <li class="reveal"><h3>Live Activity</h3><p>A running timer stays on your Lock Screen until you're done.</p></li>
-          <li class="reveal"><h3>Reminders</h3><p>One for each activity. They skip themselves once it's done, or on a rest day.</p></li>
-          <li class="reveal"><h3>Notes</h3><p>Add a line to any session, and find it again later with search.</p></li>
-          <li class="reveal"><h3>Rest days</h3><p>Take a day off and keep your streak.</p></li>
-          <li class="reveal"><h3>Light and dark</h3><p>It follows your iPhone, day or night.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Privacy -->
-    <section class="private" aria-labelledby="private-title">
-      <div class="wrap">
-        <div class="band reveal">
-          <h2 id="private-title">No account. No tracking.</h2>
-          <p>Your data stays on your iPhone and in your own iCloud Drive.</p>
+        <picture class="sofa" data-glide="0" data-slide="-120">
+          <source srcset="img/mascot/lounge-still.png" media="(prefers-reduced-motion: reduce)">
+          <img src="img/mascot/lounge.webp" width="600" height="600" loading="lazy" alt="The mascot lying on a green sofa listening to music, laptop left on the floor.">
+        </picture>
+        <div>
+          <h2 id="rest-title">Take a day off. Your streak will wait.</h2>
+          <p class="lede">Rest days pause a streak without breaking it.</p>
+          <dl class="more">
+            <div><dt>Reminders</dt><dd>They skip themselves when the activity is done, or when you're resting.</dd></div>
+            <div><dt>Widgets</dt><dd>See what's left from your Home Screen or Lock Screen.</dd></div>
+            <div><dt>Live Activity</dt><dd>A running timer stays on your Lock Screen until you're done.</dd></div>
+            <div><dt>Notes</dt><dd>Add a line to any session and find it later with search.</dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -140,39 +116,48 @@
     <!-- Pricing -->
     <section class="price" id="pricing" aria-labelledby="price-title">
       <div class="wrap">
-        <h2 id="price-title" class="reveal">Pay once. The timer stays free<span class="dot">.</span></h2>
+        <h2 id="price-title">Free to use. Pay once if you want more.</h2>
         <div class="plans">
-          <div class="plan reveal">
+          <div>
             <h3>Free</h3>
-            <p class="sub">All you need to start.</p>
             <ul>
               <li>4 active activities</li>
-              <li>Your full history</li>
+              <li>The full timer, Pomodoro included</li>
+              <li>Your whole history</li>
               <li>Every widget</li>
-              <li>The timer, Pomodoro included</li>
             </ul>
           </div>
-          <div class="plan reveal">
+          <div>
             <h3>Pro</h3>
-            <p class="sub">One payment, yours for life. No subscription.</p>
             <ul>
               <li>Unlimited activities</li>
               <li>Deeper personalized insights</li>
-              <li>All eight app icon colours</li>
+              <li>All eight app icon colors</li>
               <li>Export to a spreadsheet</li>
             </ul>
+            <p class="note">One payment, yours for life. No subscription.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="private" aria-labelledby="private-title">
+      <div class="wrap">
+        <h2 id="private-title">No account. No ads.</h2>
+        <p class="lede">What you track stays on your iPhone, with backups in your own iCloud Drive. The app sends a few anonymous usage stats, never your activities or notes. <a href="privacy/">Read the privacy policy</a></p>
       </div>
     </section>
 
     <!-- Closing -->
     <section class="closing" aria-labelledby="closing-title">
       <div class="wrap">
-        <h2 id="closing-title" class="reveal">Tiny moments add up<span class="dot">.</span></h2>
-        <div class="hero-cta">
-          <span class="pill">Coming soon</span>
-        </div>
+        <picture class="sleep" data-glide="60">
+          <source srcset="img/mascot/sleep-still.png" media="(prefers-reduced-motion: reduce)">
+          <img src="img/mascot/sleep.gif" width="600" height="600" loading="lazy" alt="The mascot asleep on an orange cushion.">
+        </picture>
+        <h2 id="closing-title">One small thing is enough for today.</h2>
+        <p class="soon">Coming soon to the App Store</p>
       </div>
     </section>
   </main>
@@ -186,7 +171,7 @@
         <a href="support/">Support</a>
         <a href="mailto:pipomii.support@gmail.com">pipomii.support@gmail.com</a>
       </nav>
-      <p class="small">Made for iPhone. Tiny moments. Happy progress.</p>
+      <p class="small">Made for iPhone by one person.</p>
     </div>
   </footer>
 
