@@ -105,3 +105,21 @@
     setTimeout(function () { spark.remove(); }, 480);
   });
 })();
+
+// The checks in the Free and Pro card pop and draw once, as each row scrolls into view.
+// Without this script, or under reduced motion, they are simply there.
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !window.IntersectionObserver) return;
+  var watch = new IntersectionObserver(function (entries) {
+    entries.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) {
+      e.target.style.setProperty("--row", i * 120 + "ms");
+      e.target.classList.replace("waiting", "pop");
+      watch.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -15% 0px", threshold: 1 });
+  document.querySelectorAll(".compare tbody tr").forEach(function (row) {
+    if (!row.querySelector(".check")) return;
+    row.classList.add("waiting");
+    watch.observe(row);
+  });
+})();
