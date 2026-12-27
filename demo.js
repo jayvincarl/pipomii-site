@@ -28,7 +28,15 @@
     if (!still) load(name, function () { if (wanted === name) put(name); });
   }
 
+  var glyph = $("[data-glyph]");
+  var PLAY = "M25 8L62 29L62 71L25 92ZM62 29L99 50L99 50L62 71Z";
+  var PAUSE = "M13 8L17 8L17 92L13 92ZM83 8L87 8L87 92L83 92Z";
+
   function paint() {
+    // Set both: the CSS property morphs where it is supported, the attribute covers Safari.
+    var d = running ? PAUSE : PLAY;
+    glyph.setAttribute("d", d);
+    glyph.style.d = 'path("' + d + '")';
     show(running ? "working" : started ? "afk" : "waiting");
     $("[data-hint]").innerHTML = running ? "we're focusing!<br>tap to pause" : started ? "paused.<br>tap to start over" : "psst, tap me<br>to start a timer";
     button.setAttribute("aria-label", running ? "Pause timer" : started ? "Reset timer" : "Start timer");
@@ -47,6 +55,7 @@
     }, 1000);
     paint();
   });
+  $("[data-chip]").addEventListener("click", function () { button.click(); });
   paint();
   // Fetched ahead, so a tap changes the picture at once.
   load("working-still"); load("afk");
