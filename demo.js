@@ -30,12 +30,16 @@
 
   function paint() {
     show(running ? "working" : started ? "afk" : "waiting");
-    $("[data-hint]").innerHTML = running ? "we're focusing!<br>tap to pause" : started ? "paused.<br>tap to carry on" : "psst, tap me<br>to start a timer";
-    button.setAttribute("aria-label", running ? "Pause timer" : "Start timer");
+    $("[data-hint]").innerHTML = running ? "we're focusing!<br>tap to pause" : started ? "paused.<br>tap to start over" : "psst, tap me<br>to start a timer";
+    button.setAttribute("aria-label", running ? "Pause timer" : started ? "Reset timer" : "Start timer");
   }
 
   button.addEventListener("click", function () {
-    running = !running; started = true; clearInterval(tick);
+    // Each tap moves on: working, paused, then back to waiting.
+    if (running) running = false;
+    else if (started) { started = false; left = LENGTH; }
+    else running = started = true;
+    clearInterval(tick); clock();
     if (running) tick = setInterval(function () {
       left -= 1;
       if (left <= 0) { clearInterval(tick); running = started = false; left = LENGTH; paint(); }
