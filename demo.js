@@ -338,3 +338,14 @@
   phone("progress", 3750, progress);
   phone("widgets", CARD + 3000, widgets, "widgets-play.webp");
 })();
+
+// The privacy marks play when their card is scrolled to, and again after it has left the screen.
+(function () {
+  var card = document.querySelector(".private .card");
+  if (!card || !window.IntersectionObserver) return;
+  new IntersectionObserver(function (entries) {
+    var e = entries[entries.length - 1];
+    if (!e.isIntersecting) card.classList.remove("play");
+    else if (e.intersectionRatio >= 0.6) card.classList.add("play");
+  }, { threshold: [0, 0.6] }).observe(card);
+})();
