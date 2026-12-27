@@ -235,14 +235,23 @@ h1, h2 { text-wrap: balance; }
 .private li svg { display: block; width: 40px; height: 40px; margin: 0 auto var(--s3); fill: var(--brand); color: var(--brand); overflow: visible; }
 @media (min-width: 700px) { .private ul { grid-template-columns: repeat(3, 1fr); } }
 
+/* Buzz lines beside the phone, unseen until it shakes. */
+.private .buzz path:first-child { transform-origin: center; transform-box: fill-box; }
+.private .lines { fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; opacity: 0; transform-origin: center; transform-box: fill-box; }
+@keyframes lines { from { scale: .75; } 25%, 75% { opacity: 1; scale: 1; } }
 /* The marks move only while the pointer is on the card. */
 @media (prefers-reduced-motion: no-preference) {
-  .private .card:hover .buzz { animation: buzz .7s ease-in-out; }
-  .private .card:hover .drift { animation: drift 2.4s ease-in-out infinite; }
+  .private .card:hover .buzz path:first-child { animation: buzz .7s ease-in-out; }
+  .private .card:hover .buzz .lines { animation: lines .9s ease-out; }
+  .private .card:hover .puff circle { animation: puff 2.4s ease-in-out infinite; }
+  .private .card:hover .puff circle:nth-child(2) { animation-delay: -1.6s; }
+  .private .card:hover .puff circle:nth-child(3) { animation-delay: -.8s; }
   .private .card:hover .latch path { animation: latch .9s ease-in-out .1s; }
 }
 @keyframes buzz { 20% { rotate: -9deg; } 40% { rotate: 8deg; } 60% { rotate: -5deg; } 80% { rotate: 3deg; } }
-@keyframes drift { 25% { translate: 4px -2px; } 75% { translate: -4px 1px; } }
+/* The cloud is three puffs on a flat base, each swelling in turn so its outline shifts. */
+.private .puff circle { transform-origin: 50% 100%; transform-box: fill-box; }
+@keyframes puff { 33% { scale: 1.14; } 66% { scale: .9; } }
 /* Shackle lifts open, waits, then snaps shut with a tiny bounce. */
 @keyframes latch { 25%, 60% { transform: translateY(-6px); } 80% { transform: translateY(1px); } }
 
