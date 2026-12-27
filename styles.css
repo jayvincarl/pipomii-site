@@ -52,9 +52,12 @@ a:hover { text-decoration-thickness: 2px; }
 /* Text links: green, with a wavy line that draws in from the left and leaves to the right. */
 .link, .top nav a, .foot nav a { position: relative; display: inline-block; color: var(--brand); font-weight: 700; text-decoration: none; }
 :is(.link, .top nav a, .foot nav a)::after {
-  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='7'%3E%3Cpath d='M-12 3.5Q-6-1 0 3.5T12 3.5T24 3.5T36 3.5' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E") 0 0 / 24px 7px round no-repeat;
-  content: ""; position: absolute; inset: auto 0 -5px; height: 7px; background: currentColor;
-  -webkit-mask: var(--wave); mask: var(--wave);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='7'%3E%3Cpath d='M-18 3.5Q-12-1-6 3.5T6 3.5T18 3.5T30 3.5' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E") 0 0 / 24px 7px round no-repeat content-box content-box;
+  /* The wave always starts and ends at the bottom of a curve, where the line is level, so a dot there rounds it off. */
+  --cap: radial-gradient(closest-side, #000 80%, #0000) no-repeat;
+  content: ""; position: absolute; inset: auto -1.25px -5px; height: 7px; padding-inline: 1.25px; background: currentColor;
+  -webkit-mask: var(--wave), var(--cap) left bottom / 2.5px 2.5px, var(--cap) right bottom / 2.5px 2.5px;
+  mask: var(--wave), var(--cap) left bottom / 2.5px 2.5px, var(--cap) right bottom / 2.5px 2.5px;
   clip-path: inset(0 0 0 100%); transition: clip-path .3s ease-in;
 }
 :is(.link, .top nav a, .foot nav a):is(:hover, :focus-visible)::after { clip-path: inset(0); animation: wave-in .4s cubic-bezier(.3, .7, .2, 1); }
@@ -248,8 +251,8 @@ h1, h2 { text-wrap: balance; }
 .closing { padding-block: var(--s7) 0; text-align: center; }
 .closing h2 { max-width: 16ch; margin-inline: auto; }
 .closing .soon { margin-top: var(--s4); }
-/* The one full-width picture. On phones it crops in on the mascot. */
-.picnic { margin-top: var(--s8); overflow: hidden; }
+/* The one wide picture, framed to the page's content width. On phones it crops in on the mascot. */
+.picnic { width: min(1080px - 2 * var(--gutter), 100% - 2 * var(--gutter)); margin: var(--s7) auto calc(var(--section) - var(--s6)); border-radius: var(--r-lg); overflow: hidden; }
 .picnic img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 @media (max-width: 699px) { .picnic img { aspect-ratio: 4 / 5; object-position: 43% 50%; } }
 .foot { padding-block: var(--s6) var(--s7); font-size: 0.9375rem; }
