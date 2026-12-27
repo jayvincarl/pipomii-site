@@ -233,6 +233,22 @@ h1, h2 { text-wrap: balance; }
 .private .lede { max-width: 52ch; }
 @media (min-width: 760px) { .private .wrap { grid-template-columns: 1fr 1fr; } }
 
+/* ---------- Little questions ---------- */
+.faq { padding-bottom: var(--section); }
+.faq .wrap { max-width: 704px; text-align: center; }
+.faq .list { margin-top: var(--s6); padding: var(--s2) var(--s5); background: var(--surface); border-radius: var(--r-lg); text-align: left; }
+.faq details + details { border-top: 1px solid var(--line); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding-block: var(--s4); font-weight: 800; font-size: 1.125rem; line-height: 1.4; list-style: none; cursor: inherit; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq details p { padding: 0 var(--s7) var(--s4) 0; color: var(--ink-2); text-wrap: pretty; }
+/* A chubby plus: two fat round-ended bars, turning into a cross when open. */
+.faq .plus { position: relative; flex: none; width: 20px; height: 20px; color: var(--brand); transition: rotate .3s cubic-bezier(.3, 1.7, .5, 1); }
+.faq .plus::before, .faq .plus::after { content: ""; position: absolute; inset: 7px 0; border-radius: var(--r-pill); background: currentColor; }
+.faq .plus::after { rotate: 90deg; }
+.faq details[open] .plus { rotate: 45deg; }
+.faq .else { margin-top: var(--s5); color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .faq .plus { transition: none; } }
+
 /* ---------- Support, Privacy, Terms ---------- */
 /* Markdown pages, wrapped by _layouts/default.html. */
 .doc { max-width: 640px; margin-inline: auto; padding-block: var(--s7) var(--s8); overflow-wrap: break-word; }
