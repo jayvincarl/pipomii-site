@@ -100,11 +100,30 @@ h1, h2 { text-wrap: balance; }
 /* ---------- Top bar ---------- */
 .top { padding-block: var(--s4); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
-.top nav { display: flex; gap: var(--s5); }
+.top nav { display: flex; align-items: center; gap: var(--s5); }
 .top nav a { padding-block: var(--s2); color: var(--ink); }
 .top nav a::after { bottom: 2px; background: var(--brand); }
 @media (min-width: 700px) { .top nav { gap: var(--s6); } }
 @media (max-width: 699px) { .top nav .wide { display: none; } }
+/* The speaker beside the links (sounds.js shows it). Its round shape is 40px, its tap area 44px. */
+.sound { position: relative; display: grid; place-items: center; width: 40px; height: 40px; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-pill); color: var(--ink-2); -webkit-tap-highlight-color: transparent; }
+.sound[hidden] { display: none; }
+.sound::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; }
+.sound:focus-visible { border-radius: var(--r-pill); }
+.sound[aria-pressed="true"] { color: var(--brand); }
+.sound svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+/* Chubby like the plus below: the fat round stroke softens every corner of the speaker. */
+.sound .cone { fill: currentColor; stroke-width: 4.6; }
+.sound .on, .sound[aria-pressed="true"] .off { display: none; }
+.sound[aria-pressed="true"] .on { display: inline; }
+/* A happy wobble on each switch, and the sound waves hop out one after the other. */
+@media (prefers-reduced-motion: no-preference) {
+  .sound.pop svg { animation: wiggle .45s cubic-bezier(.3, 1.6, .5, 1); }
+  .sound.pop[aria-pressed="true"] .on { animation: hop .3s cubic-bezier(.3, 1.7, .5, 1) backwards; transform-origin: 12px 12px; }
+  .sound.pop[aria-pressed="true"] .on + .on { animation-delay: .1s; }
+}
+@keyframes wiggle { 30% { scale: 1.2; rotate: -10deg; } 65% { scale: .95; rotate: 6deg; } }
+@keyframes hop { from { opacity: 0; scale: .5; } }
 .brand { display: inline-flex; align-items: center; gap: var(--s3); text-decoration: none; font: 800 1.25rem/1 var(--font-display); }
 .brand img { width: 36px; height: 36px; border-radius: 10px; }
 
